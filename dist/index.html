@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>V0.8 · 求职档案 · Job Hunter</title>
+<title>V0.9 · 求职档案 · Job Hunter</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f6f1;color:#193c36;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
 header{background:#fff;border-bottom:1px solid #dee6df}nav,main{width:min(1100px,92%);margin:auto}nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav{padding:16px 0}strong{font-size:20px;letter-spacing:-.6px;margin-right:auto}
@@ -10,10 +10,11 @@ aside{position:sticky;top:14px}.cover{background:#123f37;position:relative;paddi
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.85 inherit;font-family:inherit;font-size:14px;line-height:1.9;margin:0 0 14px;max-height:30vh;overflow:auto}
 hr{border:none;border-top:1px solid #e4ebe5;margin:18px 0}.actions>*{width:100%;display:block;text-align:center;margin:8px 0}input[type=checkbox]{display:inline;width:auto;accent-color:#056956}#msg{color:#086450;font-size:14px;overflow-wrap:anywhere;margin:8px 0}select{font-size:14px}#pick{max-width:185px}[hidden]{display:none!important}summary{cursor:pointer;color:#136c59}#msg.error{color:#ac3928}
 @media(max-width:760px){.layout,.fields{grid-template-columns:1fr}aside{position:static}section{padding:18px}strong{font-size:17px}h1{font-size:26px}#pick{max-width:125px}nav{gap:6px}main{padding-top:20px}}
-select{appearance:none;padding-right:32px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8'%3E%3Cpath d='M2 1l5 5 5-5' stroke='%23193c36' fill='none'/%3E%3C/svg%3E") no-repeat right 11px center}article{padding:18px 0;border-bottom:1px solid #dee7df;overflow-wrap:anywhere}article a{display:inline-block;margin-top:10px}h3{margin:4px 0}aside{max-height:94vh;overflow:auto}.layout>*{min-width:0}#results{margin-top:20px}#more{margin-top:14px}#del{color:#903b32}summary{padding:8px 0}@media(max-width:760px){aside{max-height:none}}.agentBox{margin-top:20px;background:#e3f1ea;border:1px solid #c1ded1;border-radius:14px;padding:6px 18px}.agentBox summary{font-size:16px;font-weight:650;padding:12px 0}.agentBox .row{margin:14px 0}.agentBox code{display:block;padding:10px 14px;background:#153d36;color:#e9fff2;border-radius:8px;margin:10px 0;overflow-wrap:anywhere}.agentBox ol{padding-left:22px}.agentBox li{margin:8px 0}.agentBox summary span{font-weight:400;font-size:14px;color:#396456}.agentBox p{color:#31574d}.agentBox button,.agentBox a{font-size:14px}</style>
+select{appearance:none;padding-right:32px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8'%3E%3Cpath d='M2 1l5 5 5-5' stroke='%23193c36' fill='none'/%3E%3C/svg%3E") no-repeat right 11px center}article{padding:18px 0;border-bottom:1px solid #dee7df;overflow-wrap:anywhere}article a{display:inline-block;margin-top:10px}h3{margin:4px 0}aside{max-height:94vh;overflow:auto}.layout>*{min-width:0}#results{margin-top:20px}#more{margin-top:14px}#del{color:#903b32}summary{padding:8px 0}@media(max-width:760px){aside{max-height:none}}.agentBox{margin-top:20px;background:#e3f1ea;border:1px solid #c1ded1;border-radius:14px;padding:6px 18px}.agentBox summary{font-size:16px;font-weight:650;padding:12px 0}.agentBox .row{margin:14px 0}.agentBox code{display:block;padding:10px 14px;background:#153d36;color:#e9fff2;border-radius:8px;margin:10px 0;overflow-wrap:anywhere}.agentBox ol{padding-left:22px}.agentBox li{margin:8px 0}.agentBox summary span{font-weight:400;font-size:14px;color:#396456}.agentBox p{color:#31574d}.agentBox button,.agentBox a{font-size:14px}.fbbox{background:#f0f7f3;color:#174f43;padding:13px 16px;margin:12px 0;border-radius:12px;overflow-wrap:anywhere}.fbbox summary{font-weight:600;cursor:pointer}.fbline{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;align-items:center}.fbbox button,.fbline button{font-size:14px;color:#1a5749;border:1px solid #bdd5cc;background:white;border-radius:10px;cursor:pointer;padding:7px 11px}.fbline button[aria-pressed=true]{background:#12634f;color:white}.fbline small{width:100%}#fbentries{max-height:240px;overflow:auto}
+</style>
 <header><nav><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="10" fill="#0c614e"/><path d="M7 22L13 10L17 17L24 8L22 22" fill="none" stroke="#c9f6c5" stroke-width="2.5" stroke-linejoin="round"/></svg><strong>Job Hunter</strong><select aria-label="切换档案" id="pick"></select><button id="new">＋ 新建档案</button></nav></header>
 <main><h1>我的求职档案</h1><p id="intro">填写地区即可查找远程兼职。档案仅保存在本浏览器，共用设备上的其他人也能查看。</p>
-<details class="agentBox" id="agentBox"><summary>V0.8　自主选岗　<span>下载本地版 · 查看工具调用演示</span></summary>
+<details class="agentBox" id="agentBox"><summary>V0.9　自主选岗　<span>下载本地版 · 查看工具调用演示</span></summary>
 <p>本页直接筛选公开岗位快照。需要 AI 阅读岗位、调整关键词并推荐最多 3 条时，请在自己的电脑上运行本地版。</p>
 <div class="row"><a class="primary" href="../job_tools.py" download="job_tools.py">下载本地版 Python 脚本</a><button id="sendTxt">导出当前档案 TXT</button><button id="sample" aria-expanded="false" aria-controls="demoLog">查看四轮演示</button></div>
 <div id="demoLog" hidden><b>教学示例 · 虚构岗位，使用预设动作</b><ol>
@@ -43,7 +44,8 @@ select{appearance:none;padding-right:32px;background:white url("data:image/svg+x
 <div id="msg" role="status"></div><small>地区与标题关键词用于筛选，求职方向及中文能力用于排序。收入、时间与经历可导出到本地版做 AI 复核。</small>
 <details><summary>数据来源与快照日期</summary><div id="dates"></div><p>仅含部分公开职位，非实时。DataForce 限新加坡，OneForma 限公开首页。</p></details>
 </aside></div>
-<section id="results" hidden><div class="row"><strong id="count"></strong><select aria-label="岗位来源" id="source"><option value="">全部来源</option></select><label><input id="pool" type="checkbox" checked> 包含人才库</label></div><p>按偏好排序。工作资格、工时和岗位是否仍开放请以原文为准。</p><p id="empty">没有匹配的线索，请放宽标题关键词或调整来源。</p><div id="cards"></div><button id="more">显示更多</button></section>
+<details class="fbbox"><summary id="fbcount">我的反馈</summary><p id="fbweights"></p><p>同类岗位每次感兴趣 +2、不感兴趣 −2，累计最多 ±6 分。「其他」不做同类推断。报酬和时间问题只影响该岗位。下次搜索跳过已申请岗位，撤销后可恢复。</p><div id="fbentries"></div><button id="clearfb">清空反馈</button> <button id="downloadFeedback">导出反馈 JSON</button><p>包含岗位标题、网址及选择。可在本地版导入，供 Codex 下次选岗参考。未保存的档案只在当前页面保留反馈。</p></details>
+<section id="results" hidden><div class="row"><strong id="count"></strong><select aria-label="岗位来源" id="source"><option value="">全部来源</option></select><label><input id="pool" type="checkbox" checked> 包含人才库</label></div><p>按偏好排序。工作资格、工时和岗位是否仍开放请以原文为准。反馈下次搜索生效，保存档案后可长期保留。</p><p id="empty">没有匹配的线索，请放宽标题关键词或调整来源。</p><div id="cards"></div><button id="more">显示更多</button></section>
 <details><summary>更多平台与专家网络</summary><div class="row"><a target="_blank" rel="noopener noreferrer" href="https://app.outlier.ai/opportunities">Outlier</a><a target="_blank" rel="noopener noreferrer" href="https://appenexperts.com/">Appen Experts</a><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/jobs/">LinkedIn</a><a target="_blank" rel="noopener noreferrer" href="https://www.upwork.com/">Upwork</a><a target="_blank" rel="noopener noreferrer" href="https://glg.com/for-experts">GLG</a><a target="_blank" rel="noopener noreferrer" href="https://www.alphasights.com/register-your-interest/">AlphaSights</a></div></details></main>
 <script src="data.js"></script><script>
 const $=id=>document.getElementById(id),local=true,fields={nick:'档案名称',country:'工作地区',role:'优先方向',kw:'标题关键词',lang:'语言',exp:'经历',hours:'每周可投入时间',when:'可接受的时段',pay:'收入目标',rate:'最低时薪',extra:'其他偏好'}
@@ -57,7 +59,7 @@ for(let k in fields)$(k).oninput=change
 for(let t of ['中英翻译','AI 评估','数据标注','行业咨询','游戏本地化']){
 let b=document.createElement('button');b.className='tag';b.textContent='＋ '+t;b.onclick=()=>{if(!$('role').value.includes(t))$('role').value+=($('role').value?'、':'')+t;change()};$('chips').append(b)}
 function fill(d={}){id=d.id||"";for(let k in fields)$(k).value=d[k]||"";$("pick").value=id;dirty=false;paint();msg()}
-const discard=()=>!dirty||confirm('放弃未保存的修改？')
+const discard=()=>!(dirty||(!id&&feedback.length))||confirm('放弃未保存的修改？')
 $('new').onclick=()=>{if(discard())fill()}
 $('imp').onclick=()=>$('file').click()
 $('file').onchange=async()=>{let f=$('file').files[0];$('file').value='';if(!f||!discard())return;if(f.size>30000)return msg('文件过大',true)
@@ -74,7 +76,67 @@ function storeProfiles(list){
  try{localStorage.setItem(key,JSON.stringify(list));profiles=list;return true}
  catch{msg('无法保存，请检查浏览器本地存储或导出 TXT。',true);return false}
 }
+const options=['感兴趣','不感兴趣','报酬太低','时间不合适','已申请']
+function category(title){
+ for(const [re,k] of [[/translat|interpret|linguist|subtitl|localiz|lqa|mtpe|翻译/i,'翻译与语言'],[/voice|audio|recording|speaker/i,'语音'],[/annotat|label|data collect/i,'标注与采集'],[/consult|manufactur|supply chain|logistics/i,'行业咨询'],[/evaluat|rater|ai train|ai data|ai tutor|ai expert|auditor/i,'AI 训练与评估']])if(re.test(title))return k
+ return '其他'
+}
+function weights(){
+ let w={}
+ for(const r of feedback)if(r.cat!='其他')w[r.cat]=(w[r.cat]||0)+(r.reason=='感兴趣'?2:r.reason=='不感兴趣'?-2:0)
+ for(const k in w)w[k]=Math.max(-6,Math.min(6,w[k]))
+ return w
+}
+function revise(url,title,reason){
+ let result=feedback.filter(r=>r.url!==url)
+ if(reason)result.unshift({url,title,cat:category(title),reason})
+ return result
+}
+function controls(article,url,title){
+ let line=document.createElement('div');line.className='fbline'
+ for(let reason of options){
+  let b=document.createElement('button');b.type='button';b.textContent=reason;b.dataset.reason=reason;b.dataset.url=url
+  b.onclick=()=>updateFeedback(revise(url,title,b.getAttribute('aria-pressed')==='true'?'':reason),line)
+  line.append(b)
+ }
+ let note=document.createElement('small');note.className='ack';line.append(note)
+ article.append(line)
+}
+function syncFeedback(){
+ let map=new Map(feedback.map(x=>[x.url,x.reason]))
+ document.querySelectorAll('[data-reason]').forEach(b=>b.setAttribute('aria-pressed',String(map.get(b.dataset.url)===b.dataset.reason)))
+ let w=Object.entries(weights()).filter(x=>x[1]).map(([k,n])=>k+' '+(n>0?'+':'')+n)
+ document.getElementById('fbcount').textContent='我的反馈 · '+feedback.length+' 条'
+ document.getElementById('fbweights').textContent=w.length?'同类岗位排序调整　'+w.join('　'):'目前没有同类岗位加减分'
+ let box=document.getElementById('fbentries');box.replaceChildren()
+ for(let f of feedback){
+  let row=document.createElement('p');row.textContent=f.reason+' · '+f.title+' '
+  let b=document.createElement('button');b.textContent='撤销';b.onclick=()=>updateFeedback(revise(f.url,f.title,''));row.append(b);box.append(row)
+ }
+}
+function acknowledge(line){
+ syncFeedback()
+ if(line)line.querySelector('.ack').textContent='已记录，下次搜索生效。再次点击可撤销。'
+}
+document.getElementById('clearfb').onclick=()=>{if(feedback.length&&confirm('清空当前档案的全部反馈？'))updateFeedback([])}
+
+let feedback=[]
+function updateFeedback(next,line){
+ if(id){
+  let current=profiles.find(p=>p.id===id)
+  if(!current||!storeProfiles(profiles.map(p=>p.id===id?{...p,feedback:next}:p)))return
+ }
+ feedback=next;acknowledge(line)
+ if(!id&&line)line.querySelector('.ack').textContent='本次有效，保存档案后可长期保留。'
+ if(!line&&!$('results').hidden)show()
+}
+$('downloadFeedback').onclick=()=>{
+ if(!feedback.length){alert('当前档案还没有反馈。');return}
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(feedback)],{type:'application/json'}));a.download='job_feedback.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
 function choose(a){
+ feedback=a?.feedback||[];syncFeedback()
+
  $('pick').replaceChildren(new Option('新档案',''))
  for(let x of profiles)$('pick').add(new Option(x.nick,x.id))
  fill(a);$('del').hidden=!id;$('results').hidden=true
@@ -85,7 +147,7 @@ $('save').onclick=()=>{
  let d=values()
  if(!d.nick||!d.country)return msg('请填写档案名称和所在地区。',true)
  if(profiles.some(a=>a.nick==d.nick&&a.id!=id))return msg('已有同名档案，请换个名称。',true)
- d.id=id||Date.now().toString()
+ d.feedback=feedback;d.id=id||Date.now().toString()
  if(storeProfiles([d,...profiles.filter(a=>a.id!=d.id)])){choose(d);msg('已保存在当前浏览器。')}
 }
 $('del').onclick=()=>{if(id&&confirm('从本浏览器删除这份档案？')&&storeProfiles(profiles.filter(x=>x.id!=id)))choose(profiles[0])}
@@ -102,21 +164,24 @@ function searchRows(d,src,pool){
  let cn=/普通话|国语|中文|mandarin|chinese|粤语/i.test(d.lang+' '+d.role)
  let pref=norm(d.role).split(/[，、,;；]/).map(norm).filter(Boolean)
  for(let [a,b] of [['翻译','translat|linguist|interpreter|mtpe'],['评估','rater|evaluat|auditor|ai trainer'],['标注','annotat|data specialist|labeling'],['咨询','consult|supply chain|manufactur|logistics'],['本地化','localiz|lqa|linguist']])if(d.role.includes(a))pref.push(...b.split('|'))
- let out=[]
+ let out=[],w=weights(),prior=new Map(feedback.map(f=>[f.url,f.reason]))
  for(let j of raw){
   let [o,t,l,k,url,r,p,ch]=j,title=norm(t),loc=norm(l)
   let region=loc.split(/[,/;()]/).some(x=>norm(x)==c||norm(x).startsWith(c+' ')||norm(x).endsWith(' '+c))
   if(!region&&!/world ?wide|anywhere|global/.test(loc))continue
   if(src&&o!=src||p&&!pool||words.length&&!words.some(w=>title.includes(w)))continue
   let match=pref.some(w=>title.includes(w))
-  out.push({j,region,match,score:10*match+7*(cn&&ch)+4*region+2*r-6*p})
+  let reason=prior.get(url)
+  if(reason==='已申请')continue
+  let delta=(w[category(t)]||0)+({'感兴趣':6,'不感兴趣':-12,'时间不合适':-8,'报酬太低':-8}[reason]||0)
+  out.push({j,region,match,delta,score:delta+10*match+7*(cn&&ch)+4*region+2*r-6*p})
  }
  return out.sort((a,b)=>b.score-a.score)
 }
 let hits=[],offset=0
 function draw(){
  let list=$('cards')
- for(let {j,region,match} of hits.slice(offset,offset+12)){
+ for(let {j,region,match,delta} of hits.slice(offset,offset+12)){
   let [o,t,l,k,url,r,p,ch]=j
   let article=document.createElement('article')
   function add(tag,txt){let n=document.createElement(tag);n.textContent=txt;article.append(n);return n}
@@ -124,9 +189,11 @@ function draw(){
   add('h3',t)
   add('p',[region?$('country').value:'全球范围待核实',r?'远程线索':'远程待核实',k,ch?'提及中文':''].filter(Boolean).join('　·　'))
   let a=add('a','查看原文');a.href=url;a.target='_blank';a.rel='noopener noreferrer'
+  if(delta)add('p','历史反馈调整 '+(delta>0?'+':'')+delta+' · '+category(t))
+  controls(article,url,t)
   list.append(article)
  }
- offset+=12;$('more').hidden=offset>=hits.length
+ syncFeedback();offset+=12;$('more').hidden=offset>=hits.length
 }
 function show(){
  let d=values();if(!d.country){$('country').focus();return msg('先填写工作所在地区，如 Singapore。',true)}
@@ -141,3 +208,4 @@ $('sample').onclick=()=>{let el=$('demoLog');el.hidden=!el.hidden;$('sample').se
 $('sendTxt').onclick=()=>{if(!format(values())){$('country').focus();msg('请先填写档案',true);return}$('expbtn').click()}
 choose(profiles[0])
 </script></html>
+
