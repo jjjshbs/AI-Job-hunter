@@ -1,0 +1,58 @@
+name: Refresh Job Hunter
+'on':
+  schedule:
+    - cron: '0 0 * * *'
+      timezone: Asia/Singapore
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/refresh-jobs.yml', 'refresh.py']
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: job-hunter-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect public listings and validate results
+        env:
+          TZ: Asia/Singapore
+        run: |
+          python3 refresh.py
+          python3 - <<'PY'
+          import json, pathlib, datetime
+          from zoneinfo import ZoneInfo
+          p = pathlib.Path('dist/data.js')
+          feeds = json.loads(p.read_text().split('=',1)[1])
+          assert len(feeds)==7 and any(x['jobs'] and not x['error'] for x in feeds.values()), 'No fresh jobs'
+          for name, data in feeds.items():
+              if data['error']:
+                  print(f'::warning::{name} unavailable, retaining previous snapshot')
+              else:
+                  data['date']=datetime.datetime.now(ZoneInfo('Asia/Singapore')).date().isoformat()
+          p.write_text('window.feeds='+json.dumps(feeds,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c'),encoding='utf8')
+          PY
+          node --check dist/data.js
+      - name: Update only the public data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- dist/data.js
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh public job listings"
+            git push origin HEAD:main
+          fi
+      - name: Rebuild GitHub Pages from main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for delay in 10 20 40; do
+            if gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"; then exit 0; fi
+            sleep "$delay"
+          done
+          exit 1
