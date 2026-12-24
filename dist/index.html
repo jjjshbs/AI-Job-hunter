@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>求职档案 · Job Hunter</title>
+<title>V0.8 · 求职档案 · Job Hunter</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f6f1;color:#193c36;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
 header{background:#fff;border-bottom:1px solid #dee6df}nav,main{width:min(1100px,92%);margin:auto}nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav{padding:16px 0}strong{font-size:20px;letter-spacing:-.6px;margin-right:auto}
@@ -10,9 +10,17 @@ aside{position:sticky;top:14px}.cover{background:#123f37;position:relative;paddi
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.85 inherit;font-family:inherit;font-size:14px;line-height:1.9;margin:0 0 14px;max-height:30vh;overflow:auto}
 hr{border:none;border-top:1px solid #e4ebe5;margin:18px 0}.actions>*{width:100%;display:block;text-align:center;margin:8px 0}input[type=checkbox]{display:inline;width:auto;accent-color:#056956}#msg{color:#086450;font-size:14px;overflow-wrap:anywhere;margin:8px 0}select{font-size:14px}#pick{max-width:185px}[hidden]{display:none!important}summary{cursor:pointer;color:#136c59}#msg.error{color:#ac3928}
 @media(max-width:760px){.layout,.fields{grid-template-columns:1fr}aside{position:static}section{padding:18px}strong{font-size:17px}h1{font-size:26px}#pick{max-width:125px}nav{gap:6px}main{padding-top:20px}}
-select{appearance:none;padding-right:32px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8'%3E%3Cpath d='M2 1l5 5 5-5' stroke='%23193c36' fill='none'/%3E%3C/svg%3E") no-repeat right 11px center}article{padding:18px 0;border-bottom:1px solid #dee7df;overflow-wrap:anywhere}article a{display:inline-block;margin-top:10px}h3{margin:4px 0}aside{max-height:94vh;overflow:auto}.layout>*{min-width:0}#results{margin-top:20px}#more{margin-top:14px}#del{color:#903b32}summary{padding:8px 0}@media(max-width:760px){aside{max-height:none}}</style>
+select{appearance:none;padding-right:32px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8'%3E%3Cpath d='M2 1l5 5 5-5' stroke='%23193c36' fill='none'/%3E%3C/svg%3E") no-repeat right 11px center}article{padding:18px 0;border-bottom:1px solid #dee7df;overflow-wrap:anywhere}article a{display:inline-block;margin-top:10px}h3{margin:4px 0}aside{max-height:94vh;overflow:auto}.layout>*{min-width:0}#results{margin-top:20px}#more{margin-top:14px}#del{color:#903b32}summary{padding:8px 0}@media(max-width:760px){aside{max-height:none}}.agentBox{margin-top:20px;background:#e3f1ea;border:1px solid #c1ded1;border-radius:14px;padding:6px 18px}.agentBox summary{font-size:16px;font-weight:650;padding:12px 0}.agentBox .row{margin:14px 0}.agentBox code{display:block;padding:10px 14px;background:#153d36;color:#e9fff2;border-radius:8px;margin:10px 0;overflow-wrap:anywhere}.agentBox ol{padding-left:22px}.agentBox li{margin:8px 0}.agentBox summary span{font-weight:400;font-size:14px;color:#396456}.agentBox p{color:#31574d}.agentBox button,.agentBox a{font-size:14px}</style>
 <header><nav><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="10" fill="#0c614e"/><path d="M7 22L13 10L17 17L24 8L22 22" fill="none" stroke="#c9f6c5" stroke-width="2.5" stroke-linejoin="round"/></svg><strong>Job Hunter</strong><select aria-label="切换档案" id="pick"></select><button id="new">＋ 新建档案</button></nav></header>
 <main><h1>我的求职档案</h1><p id="intro">填写地区即可查找远程兼职。档案仅保存在本浏览器，共用设备上的其他人也能查看。</p>
+<details class="agentBox" id="agentBox"><summary>V0.8　自主选岗　<span>下载本地版 · 查看工具调用演示</span></summary>
+<p>本页直接筛选公开岗位快照。需要 AI 阅读岗位、调整关键词并推荐最多 3 条时，请在自己的电脑上运行本地版。</p>
+<div class="row"><a class="primary" href="../job_tools.py" download="job_tools.py">下载本地版 Python 脚本</a><button id="sendTxt">导出当前档案 TXT</button><button id="sample" aria-expanded="false" aria-controls="demoLog">查看四轮演示</button></div>
+<div id="demoLog" hidden><b>教学示例 · 虚构岗位，使用预设动作</b><ol>
+<li>搜索 translator，只查首次发现的岗位。没有结果。</li><li>改搜 localization 和 linguist，包含历史岗位。找到 1 条。</li><li>读取 Chinese Localization Reviewer 的详情。远程，每周 8 小时。</li><li>推荐这条线索，申请前先确认报酬和计费方式。</li></ol></div>
+<p>在下载目录打开终端，使用 Python 3.9 或更高版本运行</p><code>python job_tools.py</code>
+<p>使用自己的 ChatGPT 账号登录 Codex CLI，在自动打开的本地页面导入 TXT 或填写新档案，勾选「自主选岗」，点击「保存并搜索」。每次最多 4 轮，档案与岗位信息会发送给 Codex，并消耗该账号额度。不要填写敏感信息。</p>
+<p>仅想离线体验时可运行以下命令，无需登录。</p><code>python job_tools.py --lesson</code></details>
 <div class="layout"><div>
 <section><h2>我想找的工作</h2><div class="fields">
 <label>档案名称（保存时必填）<input id="nick" maxlength="36" placeholder="例如 小林 · 兼职"></label>
@@ -129,5 +137,7 @@ function show(){
 $('more').onclick=draw;$('source').onchange=$('pool').onchange=show
 $('run').onclick=()=>{show();if(!$('results').hidden)$('results').scrollIntoView()}
 window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=true}}
+$('sample').onclick=()=>{let el=$('demoLog');el.hidden=!el.hidden;$('sample').setAttribute('aria-expanded',String(!el.hidden));$('sample').textContent=el.hidden?'查看四轮演示':'收起演示'}
+$('sendTxt').onclick=()=>{if(!format(values())){$('country').focus();msg('请先填写档案',true);return}$('expbtn').click()}
 choose(profiles[0])
 </script></html>
