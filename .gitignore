@@ -1,0 +1,6 @@
+JobHunterData/
+job_profile.txt
+expert_invites.txt
+seen.json
+*.env
+__pycache__/

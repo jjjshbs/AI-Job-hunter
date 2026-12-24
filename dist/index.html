@@ -1,0 +1,133 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>求职档案 · Job Hunter</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f1;color:#193c36;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+header{background:#fff;border-bottom:1px solid #dee6df}nav,main{width:min(1100px,92%);margin:auto}nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav{padding:16px 0}strong{font-size:20px;letter-spacing:-.6px;margin-right:auto}
+main{padding:30px 0}h1{font-size:32px;letter-spacing:-1px;margin:0}p,small{margin:4px 0 0;color:#59716b;font-size:14px}h2{font-size:18px;margin:0 0 15px}i{font:600 13px monospace;color:#12836e;margin-right:12px}
+.layout{display:grid;grid-template-columns:1.7fr 1fr;align-items:start;gap:26px;margin-top:22px}section,aside{background:white;border:1px solid #dfe6de;border-radius:18px;overflow:hidden}section{padding:24px 26px;margin-bottom:16px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:17px}.full{grid-column:1/-1}label{display:block;font-size:14px;font-weight:600}
+input,textarea,select,button,a{font:inherit;color:inherit;border-radius:9px;padding:10px 13px;background:white;border:1px solid #cfdbd4;outline-offset:3px;max-width:100%}input,textarea{display:block;margin-top:6px;width:100%;font-weight:400}textarea{resize:vertical}input:focus,textarea:focus{outline:2px solid #68b8a5}button,a{cursor:pointer;text-decoration:none;font-weight:600;font-size:14px}button:hover,a:hover{background:#ecf6ee}button:disabled{opacity:.45;cursor:wait}.primary{background:#086450;color:white;border-color:#086450}.primary:hover{background:#09493e}
+aside{position:sticky;top:14px}.cover{background:#123f37;position:relative;padding:22px;color:white;overflow:hidden}.cover svg{position:absolute;bottom:0;right:0;width:50%;height:100%}.cover b{font-size:21px;position:relative;display:block;overflow-wrap:anywhere}.cover small{color:#acddcd;font-size:12px;letter-spacing:2px}.pad{padding:20px}.tag{border-radius:25px;background:#eef6f2;color:#126a58;padding:5px 11px;font-size:13px;border:0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.85 inherit;font-family:inherit;font-size:14px;line-height:1.9;margin:0 0 14px;max-height:30vh;overflow:auto}
+hr{border:none;border-top:1px solid #e4ebe5;margin:18px 0}.actions>*{width:100%;display:block;text-align:center;margin:8px 0}input[type=checkbox]{display:inline;width:auto;accent-color:#056956}#msg{color:#086450;font-size:14px;overflow-wrap:anywhere;margin:8px 0}select{font-size:14px}#pick{max-width:185px}[hidden]{display:none!important}summary{cursor:pointer;color:#136c59}#msg.error{color:#ac3928}
+@media(max-width:760px){.layout,.fields{grid-template-columns:1fr}aside{position:static}section{padding:18px}strong{font-size:17px}h1{font-size:26px}#pick{max-width:125px}nav{gap:6px}main{padding-top:20px}}
+select{appearance:none;padding-right:32px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8'%3E%3Cpath d='M2 1l5 5 5-5' stroke='%23193c36' fill='none'/%3E%3C/svg%3E") no-repeat right 11px center}article{padding:18px 0;border-bottom:1px solid #dee7df;overflow-wrap:anywhere}article a{display:inline-block;margin-top:10px}h3{margin:4px 0}aside{max-height:94vh;overflow:auto}.layout>*{min-width:0}#results{margin-top:20px}#more{margin-top:14px}#del{color:#903b32}summary{padding:8px 0}@media(max-width:760px){aside{max-height:none}}</style>
+<header><nav><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="10" fill="#0c614e"/><path d="M7 22L13 10L17 17L24 8L22 22" fill="none" stroke="#c9f6c5" stroke-width="2.5" stroke-linejoin="round"/></svg><strong>Job Hunter</strong><select aria-label="切换档案" id="pick"></select><button id="new">＋ 新建档案</button></nav></header>
+<main><h1>我的求职档案</h1><p id="intro">填写地区即可查找远程兼职。档案仅保存在本浏览器，共用设备上的其他人也能查看。</p>
+<div class="layout"><div>
+<section><h2>我想找的工作</h2><div class="fields">
+<label>档案名称（保存时必填）<input id="nick" maxlength="36" placeholder="例如 小林 · 兼职"></label>
+<label>工作所在国家或地区 *<input id="country" list="regions" maxlength="50" placeholder="英文，如 Singapore"><datalist id="regions"><option>Singapore</option><option>China</option><option>Malaysia</option><option>Japan</option><option>United States</option><option>United Kingdom</option><option>Australia</option><option>Canada</option></datalist></label>
+<label class="full">求职方向<input id="role" maxlength="180" placeholder="例如 中英翻译、AI 内容评估"></label>
+<div class="full row" id="chips"></div>
+<label class="full">职位标题关键词 <small>· 可选，英文逗号分隔，命中任一即可</small><input id="kw" maxlength="180" placeholder="例如 translator, linguist, evaluator"></label>
+</div></section>
+<section><h2>我的经验与技能</h2><div class="fields">
+<label class="full">语言与熟练度<input id="lang" maxlength="180" placeholder="例如 普通话母语、英语流利"></label>
+<label class="full">教育背景、工作经历和技能<textarea id="exp" rows="3" maxlength="800" placeholder="写下你熟悉的行业、做过的项目和擅长的工具"></textarea></label></div></section>
+<section><h2>时间与报酬</h2><div class="fields">
+<label>每周可投入时间<input id="hours" maxlength="90" placeholder="例如 最多 15 小时"></label><label>方便工作的时段<input id="when" maxlength="100" placeholder="例如 工作日下午"></label>
+<label>目标月收入（含币种）<input id="pay" maxlength="100" placeholder="例如 3,000–8,000 元人民币"></label><label>最低时薪（含币种）<input id="rate" maxlength="70" placeholder="例如 20 SGD"></label>
+<label class="full">其他偏好与限制<textarea id="extra" rows="3" maxlength="650" placeholder="例如 不接电话销售，优先长期合作"></textarea></label></div></section>
+</div><aside><div class="cover"><svg viewBox="0 0 180 90" preserveAspectRatio="xMaxYMax slice"><circle cx="137" cy="31" r="17" fill="#ffd597"/><path d="M0 90 Q48 34 85 58T180 35V90" fill="#287463"/><path d="M0 90Q90 90 130 58T200 65V90" fill="#65a48a"/><path d="M60 90Q95 59 180 82V90" fill="#99c8a6"/></svg><small>PROFILE　/　档案预览</small><b id="title">未命名档案</b></div>
+<div class="pad"><pre id="preview"></pre><small>档案名称仅用于本地区分。请勿填写证件、联系方式或客户机密。</small>
+<hr><div class="row"><button id="imp">导入 TXT</button><input type="file" id="file" accept=".txt" hidden><button id="expbtn">导出 TXT</button></div>
+<div class="actions"><button id="save">保存档案</button><button class="primary" id="run">查找远程兼职</button><button id="del" hidden>删除本地档案</button></div>
+<div id="msg" role="status"></div><small>地区与标题关键词用于筛选，求职方向及中文能力用于排序。收入、时间与经历可导出到本地版做 AI 复核。</small>
+<details><summary>数据来源与快照日期</summary><div id="dates"></div><p>仅含部分公开职位，非实时。DataForce 限新加坡，OneForma 限公开首页。</p></details>
+</aside></div>
+<section id="results" hidden><div class="row"><strong id="count"></strong><select aria-label="岗位来源" id="source"><option value="">全部来源</option></select><label><input id="pool" type="checkbox" checked> 包含人才库</label></div><p>按偏好排序。工作资格、工时和岗位是否仍开放请以原文为准。</p><p id="empty">没有匹配的线索，请放宽标题关键词或调整来源。</p><div id="cards"></div><button id="more">显示更多</button></section>
+<details><summary>更多平台与专家网络</summary><div class="row"><a target="_blank" rel="noopener noreferrer" href="https://app.outlier.ai/opportunities">Outlier</a><a target="_blank" rel="noopener noreferrer" href="https://appenexperts.com/">Appen Experts</a><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/jobs/">LinkedIn</a><a target="_blank" rel="noopener noreferrer" href="https://www.upwork.com/">Upwork</a><a target="_blank" rel="noopener noreferrer" href="https://glg.com/for-experts">GLG</a><a target="_blank" rel="noopener noreferrer" href="https://www.alphasights.com/register-your-interest/">AlphaSights</a></div></details></main>
+<script src="data.js"></script><script>
+const $=id=>document.getElementById(id),local=true,fields={nick:'档案名称',country:'工作地区',role:'优先方向',kw:'标题关键词',lang:'语言',exp:'经历',hours:'每周可投入时间',when:'可接受的时段',pay:'收入目标',rate:'最低时薪',extra:'其他偏好'}
+let id='',rev='',dirty=false,busy=false
+const values=()=>Object.fromEntries(Object.keys(fields).map(k=>[k,$(k).value.trim()]))
+function format(d){return Object.entries(fields).filter(([k])=>k!='nick'&&d[k]).map(([k,v])=>v+'：'+d[k].replace(/\s+/g,' ')).join('\n')}
+function msg(s='',error=false){$('msg').textContent=s;$('msg').className=error?'error':''}
+function paint(){let d=values();$('title').textContent=d.nick||'未命名档案';$('preview').textContent=format(d)||'填写表单，这里将实时显示求职档案。'}
+function change(){$("results").hidden=true;dirty=true;paint();msg(local?"尚未保存":"尚未导出")}
+for(let k in fields)$(k).oninput=change
+for(let t of ['中英翻译','AI 评估','数据标注','行业咨询','游戏本地化']){
+let b=document.createElement('button');b.className='tag';b.textContent='＋ '+t;b.onclick=()=>{if(!$('role').value.includes(t))$('role').value+=($('role').value?'、':'')+t;change()};$('chips').append(b)}
+function fill(d={}){id=d.id||"";for(let k in fields)$(k).value=d[k]||"";$("pick").value=id;dirty=false;paint();msg()}
+const discard=()=>!dirty||confirm('放弃未保存的修改？')
+$('new').onclick=()=>{if(discard())fill()}
+$('imp').onclick=()=>$('file').click()
+$('file').onchange=async()=>{let f=$('file').files[0];$('file').value='';if(!f||!discard())return;if(f.size>30000)return msg('文件过大',true)
+let d={nick:f.name.replace(/\.txt$/i,'')},other=[]
+for(let l of (await f.text()).split(/\r?\n/)){l=l.trim();if(!l||l.startsWith('#'))continue
+let a=l.match(/^([^：:]+)[：:](.*)$/),k=a&&Object.keys(fields).find(x=>fields[x]==a[1])
+if(k)d[k]=a[2].trim();else {if(l.startsWith('工作地点：人在新加坡，寻找远程兼职或自由职业。')){d.country='Singapore'}else other.push(l)}}
+if(!d.country&&other.some(l=>l.includes('新加坡')))d.country='Singapore';d.extra=[d.extra,...other].filter(Boolean).join('\n');choose(d);change();msg('已导入为新档案，请检查地区和其他偏好。')}
+$('expbtn').onclick=()=>{let d=values();if(!format(d))return msg('请先填写档案',true);let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff# Job Hunter\n'+format(d)],{type:'text/plain'}));a.download='job_profile.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);dirty=false;msg('已导出 job_profile.txt')}
+const key='jobhunter.v1'
+let profiles=[]
+try{profiles=JSON.parse(localStorage.getItem(key)||'[]')}catch{msg('浏览器存储不可用，可导出 TXT。',true)}
+function storeProfiles(list){
+ try{localStorage.setItem(key,JSON.stringify(list));profiles=list;return true}
+ catch{msg('无法保存，请检查浏览器本地存储或导出 TXT。',true);return false}
+}
+function choose(a){
+ $('pick').replaceChildren(new Option('新档案',''))
+ for(let x of profiles)$('pick').add(new Option(x.nick,x.id))
+ fill(a);$('del').hidden=!id;$('results').hidden=true
+}
+$('new').onclick=()=>{if(discard())choose()}
+$('pick').onchange=()=>{let k=$('pick').value;if(!discard()){$('pick').value=id;return}choose(profiles.find(x=>x.id==k))}
+$('save').onclick=()=>{
+ let d=values()
+ if(!d.nick||!d.country)return msg('请填写档案名称和所在地区。',true)
+ if(profiles.some(a=>a.nick==d.nick&&a.id!=id))return msg('已有同名档案，请换个名称。',true)
+ d.id=id||Date.now().toString()
+ if(storeProfiles([d,...profiles.filter(a=>a.id!=d.id)])){choose(d);msg('已保存在当前浏览器。')}
+}
+$('del').onclick=()=>{if(id&&confirm('从本浏览器删除这份档案？')&&storeProfiles(profiles.filter(x=>x.id!=id)))choose(profiles[0])}
+const raw=Object.values(window.feeds||{}).flatMap(f=>f.jobs)
+const names={rws:'RWS',weloglobal:'Welo Global'}
+for(let [k,v] of Object.entries(window.feeds||{})){
+ $('source').add(new Option(names[k]||k,k))
+ let p=document.createElement('p');p.textContent=(names[k]||k)+' · '+v.jobs.length+' 条 · '+(v.date||'未读取')+(v.error?' · 更新失败':'');$('dates').append(p)
+}
+const countries={'新加坡':'singapore','中国':'china','马来西亚':'malaysia','日本':'japan','美国':'united states','加拿大':'canada','澳大利亚':'australia','英国':'united kingdom','香港':'hong kong'}
+const norm=x=>x.toLowerCase().trim()
+function searchRows(d,src,pool){
+ let c=countries[d.country]||norm(d.country),words=norm(d.kw).split(/[,，、;；]/).map(norm).filter(Boolean)
+ let cn=/普通话|国语|中文|mandarin|chinese|粤语/i.test(d.lang+' '+d.role)
+ let pref=norm(d.role).split(/[，、,;；]/).map(norm).filter(Boolean)
+ for(let [a,b] of [['翻译','translat|linguist|interpreter|mtpe'],['评估','rater|evaluat|auditor|ai trainer'],['标注','annotat|data specialist|labeling'],['咨询','consult|supply chain|manufactur|logistics'],['本地化','localiz|lqa|linguist']])if(d.role.includes(a))pref.push(...b.split('|'))
+ let out=[]
+ for(let j of raw){
+  let [o,t,l,k,url,r,p,ch]=j,title=norm(t),loc=norm(l)
+  let region=loc.split(/[,/;()]/).some(x=>norm(x)==c||norm(x).startsWith(c+' ')||norm(x).endsWith(' '+c))
+  if(!region&&!/world ?wide|anywhere|global/.test(loc))continue
+  if(src&&o!=src||p&&!pool||words.length&&!words.some(w=>title.includes(w)))continue
+  let match=pref.some(w=>title.includes(w))
+  out.push({j,region,match,score:10*match+7*(cn&&ch)+4*region+2*r-6*p})
+ }
+ return out.sort((a,b)=>b.score-a.score)
+}
+let hits=[],offset=0
+function draw(){
+ let list=$('cards')
+ for(let {j,region,match} of hits.slice(offset,offset+12)){
+  let [o,t,l,k,url,r,p,ch]=j
+  let article=document.createElement('article')
+  function add(tag,txt){let n=document.createElement(tag);n.textContent=txt;article.append(n);return n}
+  add('small',(names[o]||o)+(p?'　·　人才库或储备项目':'')+(match?'　·　方向匹配':''))
+  add('h3',t)
+  add('p',[region?$('country').value:'全球范围待核实',r?'远程线索':'远程待核实',k,ch?'提及中文':''].filter(Boolean).join('　·　'))
+  let a=add('a','查看原文');a.href=url;a.target='_blank';a.rel='noopener noreferrer'
+  list.append(article)
+ }
+ offset+=12;$('more').hidden=offset>=hits.length
+}
+function show(){
+ let d=values();if(!d.country){$('country').focus();return msg('先填写工作所在地区，如 Singapore。',true)}
+ hits=searchRows(d,$('source').value,$('pool').checked);offset=0
+ $('cards').replaceChildren();$('count').textContent=hits.length+' 条岗位线索'
+ $('empty').hidden=!!hits.length;$('results').hidden=false;draw()
+}
+$('more').onclick=draw;$('source').onchange=$('pool').onchange=show
+$('run').onclick=()=>{show();if(!$('results').hidden)$('results').scrollIntoView()}
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=true}}
+choose(profiles[0])
+</script></html>
